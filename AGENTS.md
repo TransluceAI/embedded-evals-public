@@ -28,7 +28,7 @@ Dataset and behaviour folder names use underscores because Python imports the co
 
 # Setting up fxtr projects
 The whole repository is one fxtr project, configured by the root `pyproject.toml`. Every experiment shares its
-dependencies, database schema, viewer and hub project. Do not add another `pyproject.toml` or `views/` under `evals/`.
+dependencies, database schema and viewer. Do not add another `pyproject.toml` or `views/` under `evals/`.
 Follow [fxtr best practices](docs/fxtr_best_practices.md) when adding an experiment to it.
 
 # Workflow for starting a new experiment
@@ -36,8 +36,21 @@ Follow [fxtr best practices](docs/fxtr_best_practices.md) when adding an experim
 2.  Run. Launch evals or analysis from a laptop or the sandbox. Commit local fxtr code before each launch, because fxtr refuses to launch with uncommitted files.
 3.  Write up. Write EXPERIMENT.md with the skill, citing the fxtr runs inside it.
 4.  Export. The pipeline's last step writes experiment.json and labels.json. 
-5.  Push the fxtr jobs to the fxtr hub, so others can open the transcripts behind the labels. Both 4 and 5 are covered by the prepare-pr skill.
+5.  Keep the fxtr jobs where you ran them. Do not push them to hub.transluce.org or any other shared host. Where shared run data goes is still to be decided, and this step will be updated then. Step 4 is covered by the prepare-pr skill.
 6.  Open a pull request to merge your findings into the repository.
+
+# Linking to fxtr runs
+Until shared run data has a home, write every fxtr link against the local viewer at `http://127.0.0.1:8000/`,
+whichever port `fxtr view` actually used (or run `fxtr view --port 8000`). Keep the job ID and panel selector in the
+fragment, as `fxtr view` builds them:
+
+```text
+http://127.0.0.1:8000/#job=<job-id>
+http://127.0.0.1:8000/#job=<job-id>&p=(cid:<agent-run-cid>,selector={"transcript":0,"message":1})
+```
+
+These links open only for whoever has the job in their local database. In the pull request, say that the links are
+local placeholders. A single prefix and the job ID in every fragment let one sweep rewrite them all once a host is chosen.
 
 When writing up findings, use the [write-findings](skills/write-findings/SKILL.md) skill. This is important to ensure consistency.
 Use [prepare-pr](skills/prepare-pr/SKILL.md) for the export and review workflow before making any pull requests.
