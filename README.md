@@ -5,3 +5,4 @@ the repository guide, fxtr practices, agent skills, dataset notes and experiment
 It contains no code. Commands and file paths in these documents refer to the source repository.
 
 Start with the [repository guide](AGENTS.md).
+[Recipes](recipes/README.md) are prose specifications an agent can rebuild a tool from.
