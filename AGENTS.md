@@ -42,4 +42,4 @@ Follow [fxtr best practices](docs/fxtr_best_practices.md) when adding an experim
 When writing up findings, use the [write-findings](skills/write-findings/SKILL.md) skill. This is important to ensure consistency.
 Use [prepare-pr](skills/prepare-pr/SKILL.md) for the export and review workflow before making any pull requests.
 
-The [motivated-mislabeling dataset](evals/anthropic_agentic_misalignment/README.md) shows one complete submission.
+The motivated-mislabeling dataset (`evals/anthropic_agentic_misalignment/`) shows one complete submission.

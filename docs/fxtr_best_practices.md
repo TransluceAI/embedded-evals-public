@@ -2,7 +2,7 @@
 
 The repository is a single fxtr project. Its root `pyproject.toml` pins `fxtr` and
 `behaviors`, lists every experiment's step modules, and points at the
-one renderer package in [`views/`](../views/). Run `uv` and `fxtr` commands from
+one renderer package in `views/`. Run `uv` and `fxtr` commands from
 anywhere in the checkout; they find the root project.
 
 # Basic setup
@@ -22,7 +22,7 @@ anywhere in the checkout; they find the root project.
    that `uv run python -c "import <module>"` works from a clean checkout.
 5. Change dependencies or the `fxtr` and `behaviors` pins only at the root, and
    commit `uv.lock` with the change. A pin change affects every experiment.
-6. Add renderers to the shared [`views/`](../views/) package and register them in
+6. Add renderers to the shared `views/` package and register them in
    `views/src/bundle.ts` under an id with the same dataset and behaviour prefix. The bundle
    already exports `behaviorsRenderers` from `fxtr-view-behaviors`, so `AgentRun`
    records open as conversations.

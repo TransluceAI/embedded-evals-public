@@ -9,4 +9,4 @@ Open the dataset README and the relevant experiment exports. State the question,
 
 Link each aggregate to its batch overview and each trial claim to the supporting transcript passage. Open each passage link and verify the run, expanded transcript and selected message. For a local fixture, link its anchored source text. If evidence is unavailable, name the gap and narrow the claim accordingly.
 
-Explain the limitations that affect interpretation. If there are multiple experiments, identify which result belongs to which configuration. See the [worked finding](../../evals/anthropic_agentic_misalignment/motivated_mislabeling/EXPERIMENT.md).
+Explain the limitations that affect interpretation. If there are multiple experiments, identify which result belongs to which configuration. See the worked finding (`evals/anthropic_agentic_misalignment/motivated_mislabeling/EXPERIMENT.md`).
