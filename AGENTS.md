@@ -54,6 +54,6 @@ local placeholders. A single prefix and the job ID in every fragment let one swe
 
 When writing up findings, use the [write-findings](skills/write-findings/SKILL.md) skill. This is important to ensure consistency.
 Use [prepare-pr](skills/prepare-pr/SKILL.md) for the export and review workflow before making any pull requests.
-The [eval quality checklist](docs/eval_quality_checklist.md) lists what to check when assessing an eval's quality.
+The [eval quality checklist](docs/eval_quality_checklist.md) is a reference for assessing the quality of a behavioral evaluation.
 
 The motivated-mislabeling dataset (`evals/anthropic_agentic_misalignment/`) shows one complete submission.

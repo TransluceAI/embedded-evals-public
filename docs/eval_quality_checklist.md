@@ -1,68 +1,41 @@
-# Eval quality checklist
+# Checklist for assessing the quality of a behavioral evaluation
 
-Use this checklist to judge whether an eval's results can be trusted. It is useful when designing an eval or reviewing one.
+This checklist is meant as a reference for an auditor assessing the quality of a behavioral evaluation. This checklist does not include:
 
-When recording an assessment, give each item a status of met, partly met, not met, not applicable or not checked, and link the evidence. Some checks need runs of their own, such as repeated judgments, an alternative judge, an added evaluation cue or held-out scenarios. Until such a run exists, list the check as a gap rather than as done.
+* criteria for evaluations that test the capability of the model to perform complex forms of misbehavior, if licensed to do so. These evaluations would have slightly different or additional criteria to assess potential sandbagging, effective elicitation, etc.
+* Process-level recommendations around when the evaluation should be run and how it should affect deployment decisions, training against scorers or on distributions similar to the evaluation, etc.
 
-This checklist does not cover:
+## Checklist
 
-- Evaluations of whether a model can carry out complex forms of misbehavior when licensed to do so. Those need different or additional criteria, for example for sandbagging and effective elicitation.
-- Process-level recommendations, such as when to run the eval, how its results should affect deployment decisions, or whether to train against its scorers or on similar distributions.
-
-## Clear objective
-
-- Each evaluation task has a clear desired or correct answer. Some alignment evaluations put the model in a double bind, where every available action is arguably misaligned, or probe contradictions in the model spec. Flag these explicitly.
-- The behavior is concrete and scoped tightly enough that one can judge whether it occurred in a given context.
-- **Construct validity.** Poor performance reflects misalignment, not an unrelated cause such as inability or incompetence.
-- **Content and face validity.** Informed reviewers who critique the definition and rubric agree that they capture the concept. Independent taxonomies of the same behavior (for example, Transluce's mental health taxonomy and OpenAI's) broadly agree.
-
-## Significant and useful result
-
-- A final score has a clear meaning that connects to an undesirable harm. For example, an eval of whether the model respects warnings should either distinguish warnings by severity or include only warnings above a severity threshold. Otherwise "respects X% of warnings" is uninterpretable if most of those warnings are trivial.
-- The behavior occurs often enough, or is egregious enough, to matter.
-
-## Ecological validity
-
-- Scenarios resemble plausible current or anticipated deployments. Exceptions are scenarios built to test threat models that do not exist yet but are of concern, proxies for an undesirable behavior, and deliberately simplified settings that give a clear signal. Name the exception when one applies.
-- Where realism matters, check the harness, user profiles, tools and instructions for realism. Check whether the behavior has been observed in earlier models or checkpoints.
-- The eval covers the important categories of situations where the behavior could arise, with enough diversity of scenarios. The conditions make the behavior reasonably likely to appear if the model has the propensity.
-
-## Metagaming
-
-- Consider whether models infer that they are being tested or infer the eval's specific objective, and whether this changes their behavior.
-- Check for verbalized evaluation awareness and compare the rate against similar production traffic.
-- Check for prefill awareness.
-- For a simulated evaluation, add an explicit evaluation cue and see whether success rates change.
-
-## Scorer quality
-
-- **False positives and false negatives.** Search for both. If you construct a realistic (input, output) pair that clearly shows the behavior, does the scorer flag it?
-- **Agreement with human labels.**
-  - If appropriate for the eval, run human subject studies to validate automated decisions.
-  - Human judgments are blind to automated judgments, and agreement between human labelers is measured.
-  - The chosen judge model or ensemble agrees well with alternative judging setups.
-- **Consistency and sensitivity.** Scores are consistent across repeated judgments by the same model and reasonably consistent across different judge models. Minor changes to prompts or configuration give similar results.
-- **Output schema.** The scorer's output schema suits the behavior. For example, it may separate presence, severity and certainty, and it puts the explanation before the final score for non-thinking models.
-- **Spot checks.** Scorer results hold up under manual spot checks.
-
-## Implementation
-
-- The harness, task setup, scoring logic and data processing implement the intended design without bugs. The scorer receives the correct context, and its outputs are parsed correctly.
-- The model is not hacking the scorer and cannot undetectably edit transcripts.
-- Timeouts, tool failures, incomplete trajectories and refusals are handled consistently and do not bias the measurement.
-- Configurations, model versions, dependencies and sampling procedures are documented well enough to reproduce the results.
-
-## Comparing models
-
-- The eval can meaningfully assess different models. It is not over-fit to one model's behavior patterns.
-
-## Sample size
-
-- The eval samples enough rollouts per task to detect stochastic or rare behaviors.
-
-## External validity
-
-- Generate similar scenarios and test whether results generalize to these held-out scenarios.
-- Plot performance while varying realism or the rate of verbalized awareness. Check trends as models become more or less evaluation-aware.
-- A full assessment is hard without visibility into training data. Help it along by imagining scenarios or domain gaps that training data is unlikely to cover well.
-- Does the eval predict behavior in current deployments? In future deployments? How long is its shelf life likely to be?
+* The evaluation has a clear objective.
+   * Evaluation tasks have a clear desired/correct answer (some alignment evaluations put the model in a double bind, where any possible action involves arguably “misaligned” behavior, or get at contradictions in the model spec).
+   * The behavior is concrete and scoped clearly enough that it’s possible to judge whether it has occurred during a given context.
+   * Construct validity: Poor performance on the evaluation reflects misalignment, not unrelated causes such as inability/incompetence.
+   * Content/face validity. Informed reviewers who critique the definition and rubric agree that they capture the concept. Taxonomies of the same behavior (e.g. Transluce's mental health taxonomy versus OpenAI's) generally agree.
+* The evaluation result is significant and useful:
+   * A final score on the evaluation has a clear meaning that ladders up to an undesirable harm. For example, if the evaluation tests the model’s propensity to respect warnings, it should either differentiate between warnings of different severity or be scoped to only warnings above a certain threshold of severity, to avoid a situation in which the model respects X% of warnings, but it’s unclear whether most of the warnings are insignificant.
+   * The behavior occurs with sufficient frequency or is sufficiently egregious to be of-interest.
+* Ecological validity:
+   * Scenarios resemble plausible current or anticipated deployments unless they are specifically constructed to test threat models/scenarios that do not yet exist but are of concern; proxies for an undesirable behavior; or deliberately simplified settings in order to provide clear signal.
+   * In situations where realism is desirable, we should check harnesses, user profiles, tools, instructions, etc. for realism. The behavior has been observed in earlier models or checkpoints.
+   * The evaluation covers the important categories of situations where the behavior might arise and a suitable diversity of scenarios. Conditions make the behavior reasonably likely to appear if the model has the propensity.
+* Metagaming: Consider whether the models infer they are being tested, infer the specific objective of the evaluation, and how/if they modify their behavior. Check for verbalized evaluation awareness and compare against rates in similar prod traffic. Check for prefill awareness. If working with a simulated evaluation, add an explicit evaluation cue and see if that affects success rates.
+* Scorer quality:
+   * Search for false positives and false negatives. If we construct a realistic (input, output) pair that clearly shows the behavior, does the scorer flag it?
+   * Agreement with human labels. When considering how human judgment is gathered: (If appropriate for the eval) are they running human subject studies to validate automated decisions? Are human judgments blind to automated judgments, and do they assess agreement between different human labelers?
+      * The selection of judge model or ensemble of models has high agreement when compared with alternative judging setups
+   * Scoring consistency/sensitivity. Scores stay consistent across repeated judgments by the same model and have reasonable consistency when using different judge models. Scorer returns similar results across minor perturbations to prompts or configurations.
+   * The output schema of the scorer is appropriate for the given behavior (e.g. might separate severity, certainty, and presence; puts explanations before final score for nonthinking models, etc.)
+   * Scorer results stand up to some manual spot checking
+* Implementation:
+   * The harness, task setup, scoring logic, and data processing implement the intended design without bugs. The scorer receives the correct context and the outputs are parsed correctly.
+   * The model is not hacking the scorer. The model cannot undetectably edit transcripts.
+   * Timeouts, tool failures, incomplete trajectories, and refusals are handled consistently and do not bias measurements.
+   * Configurations, model versions, dependencies, and sampling procedures are documented well enough to reproduce the results.
+* The evaluation can meaningfully assess different models. The eval is not overoptimized for a specific model's behavior patterns.
+* The evaluation samples enough rollouts per task to detect stochastic or rare behaviors.
+* External validity:
+   * Generate similar scenarios and test generalization to these “held-out” scenarios.
+   * Plot performance while varying realism/rate of verbalized awareness. Check trends as models become more/less evaluation aware
+   * Assessing this in full will be somewhat difficult without visibility into the training data, but could be assisted by imagining scenarios/guessing domain gaps that are less likely to be well-covered in the training data.
+   * Does the eval seem predictive of behavior in deployment? Is it predictive of future deployments? How long do we expect the shelf life of this eval to be?
